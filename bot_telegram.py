@@ -9,6 +9,8 @@ Luego:
 El bot responde mientras este programa esté abierto (Ctrl+C lo detiene).
 """
 import asyncio
+import hashlib
+import time
 import re
 import unicodedata
 
@@ -64,12 +66,34 @@ async def mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(saludo, reply_markup=BOTONES)
         return
     await update.message.chat.send_action(ChatAction.TYPING)           # muestra "escribiendo..."
+    t0 = time.time()
     respuesta, fuentes = await asyncio.to_thread(responder, pregunta)  # el RAG corre sin bloquear el bot
-    if fuentes:                                                         # cita el documento más relevante
-        respuesta += f"\n\n📄 Fuente: {fuentes[0].split(' (')[0]}"
+    segundos = round(time.time() - t0, 2)
+
+    documento_citado = None
+    distancia = None
+    respondida = bool(fuentes)
+    if fuentes:
+        documento_citado = fuentes[0].split(' (')[0]
+        m = re.search(r"([0-9]+\.[0-9]+)", fuentes[0])
+        if m:
+            distancia = float(m.group(1))
+        respuesta += f"
+
+📄 Fuente: {documento_citado}"
+
     await update.message.reply_text(respuesta, reply_markup=BOTONES)
-    usuario = update.effective_user.username or update.effective_user.first_name or "anonimo"
-    await asyncio.to_thread(guardar_conversacion, update.effective_chat.id, usuario, pregunta, respuesta, fuentes)
+    codigo_anonimo = hashlib.sha256(str(update.effective_chat.id).encode()).hexdigest()[:12]
+    await asyncio.to_thread(
+        guardar_conversacion,
+        codigo_anonimo,
+        pregunta,
+        respuesta,
+        documento_citado,
+        distancia,
+        respondida,
+        segundos,
+    )
 
 
 def main():
