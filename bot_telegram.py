@@ -78,9 +78,7 @@ async def mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
         m = re.search(r"([0-9]+\.[0-9]+)", fuentes[0])
         if m:
             distancia = float(m.group(1))
-        respuesta += f"
-
-📄 Fuente: {documento_citado}"
+        respuesta += f"\n\n📄 Fuente: {documento_citado}"
 
     await update.message.reply_text(respuesta, reply_markup=BOTONES)
     codigo_anonimo = hashlib.sha256(str(update.effective_chat.id).encode()).hexdigest()[:12]
