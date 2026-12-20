@@ -66,3 +66,4 @@ A partir de las pruebas realizadas con usuarios reales en Telegram, se ejecutaro
 - De las 6 preguntas sin respuesta, algunas están correctamente fuera del alcance documental (como *"Q clima tenemos el dia de hoy"* o mensajes muy cortos como *"Me interesa"*), mientras que otras evidencian oportunidades de mejora en la recuperación semántica frente a saludos largos o errores ortográficos (*"Porfabor queria informacion sobre los proyectos"*).
 ```[cite: 5, 6, 8]
 
+- **Video de sustentación:** https://youtu.be/ZBHhZlHMX4I
