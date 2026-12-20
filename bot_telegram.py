@@ -17,6 +17,7 @@ from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
 from config import TELEGRAM_TOKEN
+from rag.base_datos import guardar_conversacion
 from rag.responder import responder
 
 BIENVENIDA = ("¡Hola! Soy Alejandra 🏗️, la asistente virtual de Constructora Horizonte S.A.S. en Popayán.\n\n"
@@ -67,6 +68,8 @@ async def mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if fuentes:                                                         # cita el documento más relevante
         respuesta += f"\n\n📄 Fuente: {fuentes[0].split(' (')[0]}"
     await update.message.reply_text(respuesta, reply_markup=BOTONES)
+    usuario = update.effective_user.username or update.effective_user.first_name or "anonimo"
+    await asyncio.to_thread(guardar_conversacion, update.effective_chat.id, usuario, pregunta, respuesta, fuentes)
 
 
 def main():
