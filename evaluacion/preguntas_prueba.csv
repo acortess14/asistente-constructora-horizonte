@@ -1,0 +1,16 @@
+pregunta,respuesta_esperada,documento_esperado
+¿Qué proyectos de vivienda en venta tienen disponibles?,Información sobre proyectos y catálogo de inmuebles en venta,Catalogo_Proyectos_Inmuebles.pdf
+¿Qué casas o apartamentos ofrecen en arriendo?,Información de inmuebles disponibles para arriendo,Catalogo_Proyectos_Inmuebles.pdf
+¿Qué servicios de obra civil ofrece la constructora?,Detalles de servicios de construcción y obra civil,Catalogo_Proyectos_Inmuebles.pdf
+¿Cuáles son los requisitos para arrendar un inmueble?,Lista de documentos y requisitos para arrendar,Politica_Arriendos_Garantias.pdf
+¿Qué garantías o pólizas piden para un contrato de arriendo?,Información sobre garantías codeudor o póliza,Politica_Arriendos_Garantias.pdf
+¿Cómo funciona la terminación o renovación del contrato de arriendo?,Condiciones y plazos de contratos y garantías,Politica_Arriendos_Garantias.pdf
+¿Cuál es la respuesta a las dudas más comunes de los clientes?,Respuestas frecuentes sobre procesos de la constructora,Preguntas_Frecuentes.docx
+¿Cuánto tiempo tarda el estudio de aprobación de un arriendo o compra?,Información de tiempos y trámites en preguntas frecuentes,Preguntas_Frecuentes.docx
+¿Qué promociones tienen vigentes actualmente?,Descuentos bonos o promociones activas,Promociones_Lanzamientos.pdf
+¿Qué lanzamientos de proyectos nuevos tienen programados?,Información sobre próximos lanzamientos,Promociones_Lanzamientos.pdf
+¿Dónde quedan ubicadas las sedes de Constructora Horizonte S.A.S.?,Direcciones de las sedes en Popayán,Sedes_y_Horarios.docx
+¿Cuál es el horario de atención al público en las oficinas?,Días y horarios de atención,Sedes_y_Horarios.docx
+¿Cuál es la receta para preparar una bandeja paisa?,Rechazar (tema no relacionado con la constructora),NINGUNO
+¿Quién ganó el último mundial de fútbol?,Rechazar (tema no relacionado con la constructora),NINGUNO
+¿Cómo puedo programar un juego en Python desde cero?,Rechazar (tema no relacionado con la constructora),NINGUNO
